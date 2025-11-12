@@ -1,0 +1,11 @@
+spring:
+  profiles:
+    active: shell
+
+embabel:
+  models:
+    default-llm: gpt-4.1-mini
+
+logging:
+  level:
+    com.embabel: INFO

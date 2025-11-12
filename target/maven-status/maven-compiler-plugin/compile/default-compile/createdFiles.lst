@@ -1,0 +1,6 @@
+com\example\embabeldemo\domain\TextSummary.class
+com\example\embabeldemo\web\TextToolsController$TextRequest.class
+com\example\embabeldemo\domain\TextAnalysis.class
+com\example\embabeldemo\EmbabelTextToolsApplication.class
+com\example\embabeldemo\agent\TextToolsAgent.class
+com\example\embabeldemo\web\TextToolsController.class
