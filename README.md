@@ -1,6 +1,8 @@
 # Embabel Java TextTools Sample
 
-This sample shows a small Embabel agent that can analyze text and produce a short summary. It includes both an interactive shell and a simple HTTP API so you can run it even when the shell cannot accept keyboard input.
+This sample shows a small Embabel agent that can analyze text and produce a short summary. 
+
+It includes both an interactive shell and a simple HTTP API so you can run it even when the shell cannot accept keyboard input.
 
 **Stack**
 - Spring Boot 3.3.x
@@ -10,17 +12,6 @@ This sample shows a small Embabel agent that can analyze text and produce a shor
 **Capabilities**
 - Analyze free‑form text and return structured data: original text, word count, and key phrases.
 - Produce a concise 2–4 sentence summary of the analyzed text.
-
-**Key Classes**
-- `src/main/java/com/example/embabeldemo/EmbabelTextToolsApplication.java`: Boot app with Embabel enabled (`@EnableAgentShell`, `@EnableAgents(loggingTheme = "STAR_WARS")`).
-- `src/main/java/com/example/embabeldemo/agent/TextToolsAgent.java`: The agent with two actions:
-  - `analyze(UserInput, OperationContext) -> TextAnalysis`
-  - `summarize(TextAnalysis, OperationContext) -> TextSummary`
-  Both actions use `context.ai().withLlm("gpt-4.1-mini")`.
-- `src/main/java/com/example/embabeldemo/domain/TextAnalysis.java`: Result record with `originalText`, `wordCount`, `keyPhrases`.
-- `src/main/java/com/example/embabeldemo/domain/TextSummary.java`: Result record with `originalText`, `summary`.
-- `src/main/java/com/example/embabeldemo/web/TextToolsController.java`: REST endpoints to call the agent without the interactive shell.
-- `src/main/resources/application.yml`: Default profile `shell`; default model `gpt-4.1-mini`.
 
 **How It Works**
 - The agent has two `@Action`s. Given a `UserInput`, it can produce a `TextAnalysis`; the `summarize` action consumes `TextAnalysis` to output a `TextSummary`.
@@ -75,3 +66,26 @@ Examples (PowerShell):
 - Port 8080 in use: `netstat -ano | findstr :8080` → `taskkill /PID <pid> /F` or run with `--server.port=8081`.
 - Shell not accepting input: use the HTTP API or run the jar in a new console window.
 - Missing OpenAI key: set `OPENAI_API_KEY` before starting.
+
+## Application verification
+
+We run VSCode and open the application folder
+
+We execute the applicatoin running this command in the Terminal Window:
+
+```
+mvn spring-boot:run
+```
+
+<img width="1919" height="1022" alt="image" src="https://github.com/user-attachments/assets/1ec81c24-1b5b-4315-8d5c-975dff65da81" />
+
+We hit the APIs endpoints from Postman
+
+ http://localhost:8080/api/text-tools/analyze
+ 
+<img width="1372" height="685" alt="image" src="https://github.com/user-attachments/assets/35321a7d-5e2a-4f1b-a1c9-fde623f12e75" />
+
+ http://localhost:8080/api/text-tools/summarize
+
+<img width="1382" height="651" alt="image" src="https://github.com/user-attachments/assets/378040b2-fc27-4799-a3d1-75a74d21366b" />
+
